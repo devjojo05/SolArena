@@ -1,0 +1,28 @@
+{
+  "name": "solarena",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/sdk",
+    "server",
+    "app"
+  ],
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "start:reel": "node scripts/start.mjs --reel",
+    "test": "npm run test:contract && npm run test -w @solarena/sdk && npm run test -w @solarena/server",
+    "typecheck": "npm run typecheck -w @solarena/sdk && npm run typecheck -w @solarena/server && npm run typecheck -w @solarena/app",
+    "build:app": "npm run build -w @solarena/app",
+    "dev:app": "npm run dev -w @solarena/app",
+    "dev:server": "npm run dev -w @solarena/server",
+    "build:contract": "node scripts/build-contract.mjs",
+    "test:contract": "node --test contracts/test/*.test.ts"
+  },
+  "devDependencies": {
+    "hardhat": "^3.25.0",
+    "solc": "^0.8.39",
+    "viem": "^2.58.14"
+  }
+}

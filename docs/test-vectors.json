@@ -1,0 +1,26 @@
+{
+  "feeBps": 200,
+  "unitsPerAvax": "1000000000",
+  "vectors": {
+    "fair": {
+      "server_seed_hex": "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+      "creator_seed": "alice",
+      "opponent_seed": "bob",
+      "random_hex": "ff62a47c470850820d536e672b2179c4343edd540356692bc2be4cfc8aa44e80"
+    },
+    "fees": [
+      {
+        "amount": "1000000",
+        "fee": "20000"
+      },
+      {
+        "amount": "200000000",
+        "fee": "4000000"
+      },
+      {
+        "amount": "1234567891",
+        "fee": "24691357"
+      }
+    ]
+  }
+}
