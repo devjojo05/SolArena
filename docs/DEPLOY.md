@@ -117,8 +117,10 @@ WantedBy=multi-user.target
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now solarena
-journalctl -u solarena -f      # affiche l'adresse de l'arbitre, puis celle du coffre
+journalctl -u solarena -f
 ```
+
+La dernière commande affiche le journal du serveur : l'adresse de l'arbitre, puis celle du coffre.
 
 ## 4. Le site web
 
@@ -130,8 +132,9 @@ VITE_SERVER_URL=wss://ton-domaine.com/ws \
 VITE_NETWORK=fuji \
 VITE_GITHUB_URL=https://github.com/devjojo05/SolArena \
 npm run build:app
-# résultat : app/dist/
 ```
+
+Le site compilé est dans `app/dist/`.
 
 | Variable | Rôle |
 |---|---|

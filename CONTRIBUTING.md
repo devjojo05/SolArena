@@ -27,11 +27,7 @@ Ne seront pas acceptés :
 
 ## Mise en place
 
-```bash
-npm install          # à la racine
-npm test             # contrat (node --test + Hardhat), SDK et serveur (vitest)
-npm run typecheck    # TypeScript, 3 workspaces
-```
+À la racine : `npm install`, puis `npm test` (le contrat avec node --test et Hardhat, le SDK et le serveur avec vitest) et `npm run typecheck` (TypeScript, 3 workspaces).
 
 Pour développer un jeu sans blockchain, double-cliquez sur `lancer-local.bat` sous Windows, ou lancez :
 
@@ -58,7 +54,7 @@ Le smart contract n'a pas à changer : il ne fait que journaliser le numéro du 
 - La logique des jeux est déterministe et testée : à partir de `R` (contenu équitable) et des actions des joueurs, le résultat doit toujours être le même.
 - Le serveur reste la seule autorité : le client affiche, il ne décide jamais d'un résultat.
 - En Solidity, les paiements se font après toutes les modifications d'état, sous `nonReentrant`, et chaque refus a son erreur nommée (partagée avec `ARENA_ERRORS` dans le SDK).
-- Aucun commentaire dans le code ni dans les fichiers de configuration : le code doit se lire seul et la documentation va dans `docs/` ou le README. Seule exception : la ligne de licence `SPDX-License-Identifier` de `contracts/Arena.sol`, lue par le compilateur Solidity.
+- Aucun commentaire, nulle part : ni dans le code, ni dans les fichiers de configuration, ni dans les exemples de code de la documentation. Le code doit se lire seul ; les explications vont dans le README ou `docs/`. La licence est dans `LICENSE`.
 - Les textes affichés aux joueurs sont en français.
 - Les fichiers `.bat` gardent des fins de ligne CRLF et commencent par `chcp 65001` (accents).
 - Une pull request contient des tests pour tout changement de logique (règles de jeu, frais, ordre des kills, encodage, file de transactions).

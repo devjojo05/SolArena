@@ -193,14 +193,14 @@ server/data/             journal des transactions et adresse du coffre, ignoré 
 
 ## Commandes manuelles
 
-`npm start` et `npm run start:reel` marchent aussi sous Linux et macOS. Commandes utiles :
+`npm start` et `npm run start:reel` marchent aussi sous Linux et macOS. Commandes utiles, à lancer à la racine :
 
-```bash
-npm install            # à la racine : installe sdk, server et app
-npm test               # tests du contrat, du SDK et du serveur
-npm run typecheck      # TypeScript, 3 workspaces
-npm run build:contract # recompile contracts/Arena.sol (après un changement de TREASURY)
-```
+| Commande | Rôle |
+|---|---|
+| `npm install` | installe sdk, server et app |
+| `npm test` | tests du contrat, du SDK et du serveur |
+| `npm run typecheck` | vérification TypeScript des 3 workspaces |
+| `npm run build:contract` | recompile `contracts/Arena.sol` (après un changement de `TREASURY`) |
 
 ### Démo locale sans blockchain
 
@@ -237,8 +237,10 @@ Mettez `NETWORK=local` dans `config-reel.env` : `npm run start:reel` démarre al
 CHAIN_MODE=evm NETWORK=fuji VAULT_NAME=SolArena PUBLIC_URL=wss://jeux.example.com MIN_DEPOSIT=0.01 \
 npm run start -w @solarena/server
 
-VITE_SERVER_URL=wss://jeux.example.com VITE_NETWORK=fuji npm run build:app   # résultat : app/dist, un site statique
+VITE_SERVER_URL=wss://jeux.example.com VITE_NETWORK=fuji npm run build:app
 ```
+
+Le site compilé est dans `app/dist` : c'est un site statique.
 
 ## Variables d'environnement
 

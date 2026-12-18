@@ -20,7 +20,7 @@ const input = {
 
 const out = JSON.parse(solc.compile(JSON.stringify(input)));
 const errors = (out.errors ?? []).filter((e) => e.severity === 'error');
-for (const e of out.errors ?? []) console.error(e.formattedMessage);
+for (const e of out.errors ?? []) if (e.errorCode !== '1878') console.error(e.formattedMessage);
 if (errors.length) process.exit(1);
 
 const c = out.contracts[SOURCE].Arena;
