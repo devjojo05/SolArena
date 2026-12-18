@@ -141,8 +141,10 @@ async function publishGithub(ask, url) {
     return;
   }
   if (staged.length) git(['commit', '-q', '-m', 'SolArena : mise à jour'], { stdio: 'inherit' });
-  const hasOrigin = git(['remote', 'get-url', 'origin']).status === 0;
-  git(['remote', hasOrigin ? 'set-url' : 'add', 'origin', url]);
+  const sameRepo = (u) => u.trim().replace(/^https:\/\/[^@/]+@/, 'https://').replace(/\.git$/, '').replace(/\/$/, '').toLowerCase();
+  const origin = git(['remote', 'get-url', 'origin']);
+  if (origin.status !== 0) git(['remote', 'add', 'origin', url]);
+  else if (sameRepo(origin.stdout) !== sameRepo(url)) git(['remote', 'set-url', 'origin', url]);
   const branch = git(['branch', '--show-current']).stdout.trim() || 'main';
   const push = git(['push', '-u', 'origin', branch], { stdio: 'inherit' });
   console.log(push.status === 0 ? `Code publié : ${url}` : 'La publication sur GitHub a échoué (voir le message ci-dessus).');
