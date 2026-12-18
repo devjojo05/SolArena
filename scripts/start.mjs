@@ -1,5 +1,5 @@
 import { spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
@@ -77,10 +77,21 @@ function openBrowser(url) {
   else spawn(process.platform === 'darwin' ? 'open' : 'xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
 }
 
+const CONFIG_TEMPLATE = `NETWORK=fuji
+RPC_URL=
+GITHUB_URL=https://github.com/devjojo05/SolArena
+PUBLIC_URL=ws://localhost:8787
+PORT=8787
+APP_PORT=4173
+ARENA_ADDRESS=
+VAULT_NAME=SolArena
+MIN_DEPOSIT=0.01
+`;
+
 function readConfig() {
   const file = join(root, 'config-reel.env');
   if (!existsSync(file)) {
-    copyFileSync(join(root, 'config-reel.example.env'), file);
+    writeFileSync(file, CONFIG_TEMPLATE);
     console.log('\nJ’ai créé config-reel.env : remplis-le (réseau, lien GitHub...), enregistre, puis relance.\n');
     if (isWin) spawn('notepad', [file], { detached: true, stdio: 'ignore' }).unref();
     process.exit(0);
@@ -134,7 +145,7 @@ async function publishGithub(ask, url) {
   if (!existsSync(join(root, '.git'))) git(['init', '-b', 'main']);
   git(['add', '-A']);
   const staged = git(['diff', '--cached', '--name-only']).stdout.split(/\r?\n/).filter(Boolean);
-  const secret = staged.filter((f) => /(^|\/)(keys|data)\/|\.env$|config-reel\.env$|referee\.(json|key)$|\.key$|keypair/i.test(f) && !/\.example\.env$/.test(f));
+  const secret = staged.filter((f) => /(^|\/)(keys|data)\/|\.env$|config-reel\.env$|referee\.(json|key)$|\.key$|keypair/i.test(f));
   if (secret.length) {
     git(['reset', '-q']);
     console.error(`Publication annulée : fichiers secrets détectés (${secret.join(', ')}).`);

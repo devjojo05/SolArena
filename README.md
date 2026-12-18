@@ -41,7 +41,7 @@ Les 2 % vont à `0x30C33f0990F0E58f7e4845A4fEbdB75eF125C4d1`, écrite dans `cont
 
 Double-cliquez ensuite sur **`lancer-reel.bat`**, ou tapez `npm run start:reel`.
 
-1. Au premier lancement, `config-reel.env` est créé à partir de `config-reel.example.env` et s'ouvre dans le Bloc-notes : choisissez le réseau (`fuji` par défaut, ou `avalanche`) et mettez votre lien GitHub, puis relancez.
+1. Au premier lancement, `config-reel.env` est créé et s'ouvre dans le Bloc-notes : choisissez le réseau (`fuji` par défaut, ou `avalanche`) et mettez votre lien GitHub, puis relancez.
 2. **GitHub** : si `GITHUB_URL` est rempli, le lanceur demande « Publier le code ? (o/N) ». Si oui, il vérifie qu'aucun fichier secret n'est inclus (`keys/`, `server/keys/`, `.env`, `config-reel.env`), fait le commit et le `git push`.
 3. Le lanceur crée la clé du serveur (l'« arbitre », dans `server/keys/referee.key`) et affiche son adresse. Envoyez-lui un peu d'AVAX : environ 0,1 AVAX suffit pour commencer. Sur Fuji, le lien du robinet d'AVAX de test gratuits est affiché.
 4. Il construit le site et démarre le serveur de jeu. Au premier démarrage, **le serveur déploie lui-même le coffre** dès que son wallet a des AVAX, puis l'enregistre dans `server/data/` pour les lancements suivants.
@@ -176,10 +176,8 @@ Ce mécanisme prouve que le serveur n'a pas changé le contenu après coup. Il n
 ```
 lancer-local.bat         = npm start : démo locale (argent fictif, bots)
 lancer-reel.bat          = npm run start:reel : GitHub, serveur (qui déploie le coffre), site
-config-reel.example.env  modèle de configuration du mode réel (copié en config-reel.env)
 contracts/Arena.sol      le smart contract (Solidity) : le coffre
 contracts/test/          tests du contrat (Hardhat en mémoire, node --test)
-contracts/verify/        entrée standard du compilateur, pour vérifier le code sur Snowtrace
 scripts/                 start.mjs (lanceur), build-contract.mjs (compilation solc)
 packages/sdk/            @solarena/sdk : constantes, ABI et bytecode du contrat (evm/),
                          protocole WebSocket (protocol.ts), générateurs de contenu (games/)

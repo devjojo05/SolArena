@@ -1,14 +1,13 @@
 node_modules/
 dist/
 keys/
-*.keypair.json
 *.key
 .env
 .env.*
-!.env.example
 config-reel.env
 server/keys/
 server/data/
 data/
 cache/
 artifacts/
+contracts/verify/

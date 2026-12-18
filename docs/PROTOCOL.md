@@ -122,13 +122,13 @@ export * from './protocol';
 
 ## 7. Layout
 ```
-contracts/Arena.sol, contracts/test, contracts/verify   the vault (Solidity), its tests (Hardhat in-process, node --test), Snowtrace input
+contracts/Arena.sol, contracts/test                    the vault (Solidity) and its tests (Hardhat in-process, node --test)
 scripts/build-contract.mjs                             solc-js build → packages/sdk/src/evm/artifact.ts
 packages/sdk                                           shared TS: contract artifact + chain reads + WS protocol + game math
 server                                                 game server (Node, ws, viem): all games + on-chain queue; CHAIN_MODE=mock for local play
 app                                                    static web app (Vite + React 19 + viem, EIP-6963 wallets), hash router (IPFS-compatible)
 docs/                                                  PROTOCOL.md, test-vectors.json, DEPLOY.md, TRUST_MODEL.md
-lancer-local.bat, lancer-reel.bat, config-reel.example.env, scripts/start.mjs   launchers (section 8)
+lancer-local.bat, lancer-reel.bat, scripts/start.mjs   launchers (section 8)
 ```
 Default network: Fuji.
 
@@ -137,9 +137,9 @@ Default network: Fuji.
 Everything goes through one Node script, `scripts/start.mjs`. The two `.bat` files at the repo root are 4 lines each (`cd /d "%~dp0"`, `call npm ...`, `pause`).
 
 - `npm start` / `lancer-local.bat`: **local demo, no real money**. Runs `npm install` if `node_modules` is missing, then starts the game server with `CHAIN_MODE=mock` (port 8787), the app (`vite`, port 5173) and the demo bots (`server/scripts/bots.ts`, disable with `BOTS=0`). It waits until both answer, then opens `http://localhost:5173` (`NO_BROWSER=1` to skip). Ctrl+C stops everything.
-- `npm run start:reel` / `lancer-reel.bat`: **real mode (Avalanche)**. It reads `config-reel.env`; on first run it copies `config-reel.example.env`, opens it in Notepad and stops. Then:
+- `npm run start:reel` / `lancer-reel.bat`: **real mode (Avalanche)**. It reads `config-reel.env`; on first run it writes a default one (template inside `scripts/start.mjs`), opens it in Notepad and stops. Then:
   1. it refuses `fuji` / `avalanche` while `TREASURY` in `contracts/Arena.sol` is the zero address; on `avalanche`, the owner must type `MAINNET` to confirm;
   2. if `GITHUB_URL` is set, it asks before publishing. It runs `git add -A` and aborts if a secret path is staged (keys/, data/, .env, config-reel.env, *.key, keypairs). Otherwise it commits and pushes to `origin`;
   3. it creates the referee key if missing (`server/keys/referee.key`) and prints its address, its balance and, on Fuji, the faucet link. With `NETWORK=local` it also starts `hardhat node` on port 8545 and funds the referee;
   4. it builds the app with `VITE_SERVER_URL=PUBLIC_URL`, `VITE_NETWORK`, `VITE_RPC_URL` and `VITE_GITHUB_URL`, then starts the server (`CHAIN_MODE=evm`) and `vite preview` on `APP_PORT`. The server deploys the vault itself on first start (section 3).
-- `config-reel.env` is gitignored; `config-reel.example.env` is committed.
+- `config-reel.env` is gitignored. `contracts/verify/` (Snowtrace standard JSON input, written by `npm run build:contract`) is gitignored too.

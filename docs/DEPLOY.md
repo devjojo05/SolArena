@@ -12,7 +12,7 @@ Un seul VPS (Ubuntu, 1 à 2 Go de RAM) et un nom de domaine suffisent pour tout 
 
 ## 0. La voie automatique : `lancer-reel.bat` (= `npm run start:reel`)
 
-Le lanceur lit `config-reel.env`, créé à partir de `config-reel.example.env` au premier lancement. Ensuite :
+Le lanceur lit `config-reel.env`, créé au premier lancement. Ensuite :
 
 1. Il refuse de démarrer sur Fuji ou Avalanche si la trésorerie vaut encore `0x000…000` (section 1).
 2. Sur `avalanche` (vrais AVAX), il faut taper `MAINNET` pour confirmer.
@@ -186,7 +186,7 @@ Pour que tout le monde puisse lire le code du coffre déployé :
 
 1. Ouvrez l'adresse du coffre sur Snowtrace (testnet.snowtrace.io pour Fuji, snowtrace.io pour Avalanche), onglet « Contract », puis « Verify and Publish ».
 2. Choisissez « Solidity (Standard-Json-Input) », le compilateur `v0.8.39` et la licence MIT.
-3. Envoyez `contracts/verify/Arena.standard-input.json`.
+3. Envoyez `contracts/verify/Arena.standard-input.json`, créé par `npm run build:contract` (il n'est pas versionné).
 4. Arguments du constructeur : le dépôt minimum (en nAVAX), le nom et l'URL, encodés en ABI. Ils figurent à la fin des données de la transaction de déploiement ; Snowtrace les retrouve en général tout seul.
 
 Le code déployé est identique pour tous les coffres : son empreinte (`ARENA_RUNTIME_HASH`) est affichée sur la page « Comment ça marche » du site.

@@ -68,7 +68,7 @@ Le smart contract n'a pas à changer : il ne fait que journaliser le numéro du 
 
 - `keys/`, `*.key` ou toute autre clé privée ;
 - `server/keys/` (clé de l'arbitre) et `server/data/` (journal des transactions du serveur) ;
-- les fichiers `.env` et `config-reel.env` (seuls `.env.example` et `config-reel.example.env` sont versionnés) ;
+- les fichiers `.env` et `config-reel.env` ;
 - `dist/`, `node_modules/`, `cache/`, `artifacts/`.
 
 ## Signaler une faille
